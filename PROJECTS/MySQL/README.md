@@ -1,96 +1,35 @@
-# Hi 👋, I'm Mohammad Taha
+# Logistics Optimization for Delivery Routes — SQL
 
-## Aspiring Data Scientist | Data Analyst
+## Project overview
 
-I am an aspiring Data Scientist passionate about solving real-world business problems using data.
+This project uses SQL to explore delivery and logistics operations. The queries focus on shipment records, route delays, warehouse performance, delivery-agent performance, and operational KPIs.
 
-Currently building practical projects in:
+## Analysis covered
 
-- Python
-- SQL
-- Power BI
-- Machine Learning
-- Deep Learning
-- Natural Language Processing
-- Data Visualization
+- Identify duplicate records and inspect data-quality issues
+- Handle missing traffic-delay values
+- Calculate delivery duration using date differences
+- Rank routes and compare route-level performance
+- Use common table expressions (CTEs) to organise multi-step analysis
+- Review warehouse and delivery-agent performance
+- Track shipments and summarise operational metrics
 
----
+## SQL concepts demonstrated
 
-## About Me
+- SELECT, WHERE, ORDER BY
+- GROUP BY and aggregate functions
+- CASE expressions
+- Date calculations
+- Common table expressions (CTEs)
+- Ranking and window-function patterns
 
-- 📊 Passionate about Data Analytics & Data Science
-- 🐍 Learning Python for Data Science
-- 📈 Building end-to-end analytics projects
-- 📚 Continuously improving SQL and Machine Learning skills
-- 🌱 Always eager to learn new technologies
+## Files
 
----
+- `Amazon sql project.sql` — SQL queries and analysis
+- `Logistics Optimization for Delivery Routes – Amazon.pptx` — supporting presentation file (please verify the file opens correctly before sharing)
 
-## Technical Skills
+## Notes
 
-### Programming
+Review the update logic for missing traffic-delay values before relying on route-level averages: the intended calculation should be grouped by route if the business rule is to fill each route using its own average.
 
-- Python
-- SQL
-
-### Data Analysis
-
-- MS Excel
-- Power BI
-- Pandas
-- NumPy
-
-### Machine Learning
-
-- Scikit-Learn
-- Machine Learning
-- Deep Learning
-- NLP
-
-### Visualization
-
-- Matplotlib
-- Power BI
-
----
-
-## Featured Projects
-
-🚚 Logistics Optimization for Delivery Routes
-
-🛒 Retail Customer Retention Analytics
-
-📦 Amazon Customer Behavior Analysis
-
-💰 Financial Risk Analysis
-
-🎮 Game Performance Analytics
-
----
-
-## Certifications
-
-✔ Introduction to Data Analytics
-
-✔ Advanced MS Excel
-
-✔ SQL for Data Analysis
-
-✔ Power BI
-
-✔ Python Data Analysis
-
-✔ Machine Learning
-
-✔ NLP
-
-✔ Deep Learning
-
----
-
-## Connect with Me
-
-📧 Email: your-email
-
-💼 LinkedIn:
-your-linkedin-url
+This repository contains a learning project. Validate the SQL against the source dataset and database schema before using it in a production workflow.
