@@ -32,7 +32,7 @@ The repository is organised by tool so that each project can be explored indepen
 
 ## Important security note
 
-API credentials must never be committed to this repository. A local portfolio audit previously flagged the RAWG capstone notebook for a possible plaintext API key. Before republishing that notebook, replace any embedded key with an environment variable, remove sensitive notebook outputs, and verify that the old key has been revoked or rotated. Never commit a real key or a private .env file.
+API credentials must never be committed to this repository. The old capstone archive was removed from the current branch after a PDF exposed a RAWG credential. A credential-free analysis notebook now uses the saved workbook and makes no API calls. Revoke or rotate the exposed key; deleting a file from the current branch does not remove its historical Git objects. Never commit a real key or a private .env file.
 
 ## About
 
