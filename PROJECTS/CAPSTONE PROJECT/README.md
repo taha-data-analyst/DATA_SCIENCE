@@ -1,31 +1,45 @@
-# Game Performance Analytics
+# Game Market Analytics: Python + Power BI
 
-An end-to-end learning project that collects game records from the RAWG API, explores the resulting data, and models user ratings.
+A training capstone using a saved export of RAWG video-game records. The project explores rating patterns and compares a Random Forest regressor with a simple mean-rating baseline.
 
-## Question
+## Business question
 
-How are game ratings related to critic scores and player-engagement measures, and how accurately can a model predict ratings for held-out records?
+Which game attributes are associated with higher user ratings, and does a model predict held-out ratings better than a mean-only estimate?
+
+## Data
+
+The matching workbook contains **1,000 games and 23 columns**: 19 source fields plus four derived fields, including release year, game age, popularity score and rating category. It has 1,000 unique game IDs and no missing or exact duplicate rows.
+
+Place `games_final_dataset.xlsx` beside the notebook before running it. The workbook is not included in this repository. The analysis uses the saved export and makes no live API requests.
 
 ## Method
 
-- Collect up to 1,000 games from paginated RAWG API requests.
-- Clean missing values and create analysis features.
-- Explore genres, releases, ratings, and relationships among numeric variables.
-- Fit a Random Forest regressor with an 80/20 train/test split.
-- Compare the Random Forest with a mean-prediction baseline using the same holdout set.
+- Validate row counts, IDs, missing values and duplicate records.
+- Review rating, genre, release-year and engagement patterns.
+- Use an 80/20 train/test split with `random_state=42`.
+- Compare a 100-tree Random Forest with a mean-rating baseline on the same test rows.
+- Interpret feature importance as model association, not causal impact.
 
-## Current results
+## Results
 
-The saved notebook reports Random Forest holdout scores of MAE 0.234, RMSE 0.313, and R² 0.672. It reports feature importance of 36.5% for Metacritic score, 17.3% for review count, and 12.8% for rating count. Feature importance describes the fitted model; it does not establish causal effects.
+| Model | MAE | RMSE | R² |
+|---|---:|---:|---:|
+| Mean-rating baseline | 0.438 | 0.546 | -0.001 |
+| Random Forest | 0.234 | 0.313 | 0.672 |
 
-The baseline comparison code has been added, but its output has not yet been saved. Run the notebook and update this section before claiming the Random Forest beats the baseline. The model has one holdout split and no cross-validation, so its score should be treated as preliminary.
+The Random Forest improves on the baseline on this holdout split. The result is preliminary because it uses one split and has not been validated with cross-validation. Metacritic score was the highest-importance feature in the saved fit; this does not mean changing a critic score would cause a user rating to change.
 
-## Reproducibility
+## Run the notebook
 
-The notebook reads its RAWG credential from the `RAWG_API_KEY` environment variable. Never place API credentials in a notebook, URL, screenshot, or committed file. Set the environment variable privately before running data collection.
+1. Install Python with pandas, openpyxl, NumPy, scikit-learn, Matplotlib and Jupyter.
+2. Put `games_final_dataset.xlsx` in the same folder as `capstone-game-analysis.ipynb`.
+3. Run the notebook from top to bottom.
 
-The archive includes the notebook, Power BI report, and PDF. The notebook collects data from RAWG when rerun; API availability, rate limits, and the dataset returned can change over time. The saved metrics reflect the collected sample and split in the notebook.
+## Security
 
-## Files
+The old downloadable archive has been removed from the current branch because its PDF exposed a RAWG credential. The affected key must be revoked or rotated and must not be reused. Git history can retain old file objects even after removal, so rotating the key is required.
 
-- [Capstone project archive](Capstone_Project.zip)
+## Project files
+
+- [Clean analysis notebook](capstone-game-analysis.ipynb)
+- [Portfolio repository](https://github.com/taha-data-analyst/taha-data-analyst)
